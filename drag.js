@@ -223,6 +223,7 @@ function dropToBox2(e, boxRect) {
     el.dataset.word = draggedWord;
     el.addEventListener("dragstart", onDragStart);
     box2.appendChild(el);
+    el.style.background = randomColor();
   } else {
     if (el.parentNode) {
       el.parentNode.removeChild(el);
@@ -232,7 +233,7 @@ function dropToBox2(e, boxRect) {
 
   el.dataset.from = "box2";
   el.style.visibility = "visible";
-  el.style.background = randomColor();
+  
 
   var newRect = el.getBoundingClientRect();
   var x = e.clientX - boxRect.left - newRect.width / 2;
