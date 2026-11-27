@@ -1,5 +1,5 @@
 .drag-page {
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 20px auto;
   padding: 0 5%;
 }
@@ -20,13 +20,13 @@
 
 .drag-row {
   display: flex;
-  gap: 5%;
-  margin-top: 5%;
+  gap: 3%;
+  margin-top: 3%;
   height: 500px;
 }
 
 .box2 {
-  flex: 0 0 30%;
+  flex: 0 0 35%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
