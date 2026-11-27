@@ -50,12 +50,17 @@ function parseString(str) {
 
     if (/^[0-9]+$/.test(t)) {
       numbers.push(parseInt(t, 10));
-    } else if (/^[а-яё]+$/.test(t)) {
+
+    } else if (/^[а-яёa-z]+$/.test(t)) {
       lower.push(t);
-    } else if (/^[А-ЯЁ][а-яё]*$/.test(t)) {
+
+    } else if (/^[А-ЯЁA-Z][а-яёa-z]*$/.test(t)) {
       upper.push(t);
+
     } else {
-      return { error: "Ошибка: «" + t + "». Только русские слова и цифры" };
+      return {
+        error: "Ошибка: «" + t + "». Только русские и английские слова и цифры"
+      };
     }
   }
 
