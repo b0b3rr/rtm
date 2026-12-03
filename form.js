@@ -24,3 +24,12 @@ for (var i = 0; i < faqButtons.length; i++) {
     }
   });
 }
+
+var scrollTopButton = document.getElementById("scrollTop");
+
+scrollTopButton.addEventListener("click", function () {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
