@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Автомобили — игра на точность</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="site.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <a class="back-link" href="site.html">← На главную сайта</a>
+  </header>
+
+  <main class="game-shell">
+    <section id="authScreen" class="screen auth-screen">
+      <div class="intro-copy">
+        <span class="eyebrow">АРКАДНАЯ ГОНКА НА ТОЧНОСТЬ</span>
+        <h1>Не быстрее.<br><em>Точнее.</em></h1>
+        <p>Проходи контрольные арки одновременно с соперником. Чем меньше разница во времени — тем лучше твой результат.</p>
+        <div class="feature-line"><span>01</span> Динамические трассы <span>02</span> Три уровня сложности <span>03</span> Личный рейтинг</div>
+      </div>
+      <div class="auth-card">
+        <div class="card-kicker">ЛИЧНЫЙ ПРОФИЛЬ</div>
+        <h2>Добро пожаловать</h2>
+        <p class="muted">Введи имя, чтобы продолжить или создать профиль.</p>
+        <label for="usernameInput">Имя игрока</label>
+        <input id="usernameInput" type="text" maxlength="18" autocomplete="username" placeholder="Например, Racer" />
+        <div class="auth-actions"><button id="loginBtn" class="btn btn-primary">Войти</button><button id="registerBtn" class="btn btn-secondary">Регистрация</button></div>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
+        <div class="privacy-note">Профили и рекорды хранятся локально в этом браузере.</div>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen menu-screen hidden">
+      <div class="menu-heading"><div><span class="eyebrow">ПИЛОТ: <b id="menuPlayerName">—</b></span><h1>Готов к заезду?</h1><p class="muted">Подстройся под соперника и собери идеальный результат.</p></div><button id="logoutBtn" class="text-button">Сменить игрока ↗</button></div>
+      <div class="menu-grid">
+        <div class="menu-main-card">
+          <div class="track-preview"><div class="preview-road"><i></i><i></i><i></i><span class="preview-car preview-player"></span><span class="preview-car preview-rival"></span></div><span class="preview-label">TRACK / RANDOM</span></div>
+          <div class="menu-card-content"><span class="card-kicker">НОВЫЙ ЗАЕЗД</span><h2>Выбери сложность</h2>
+            <div class="difficulty-options">
+              <label class="difficulty-option"><input type="radio" name="difficulty" value="easy" checked><span><b>01 / Лёгкая</b><small>4–5 арок · спокойный темп</small></span><i>↗</i></label>
+              <label class="difficulty-option"><input type="radio" name="difficulty" value="medium"><span><b>02 / Средняя</b><small>5–6 арок · смена скорости</small></span><i>↗</i></label>
+              <label class="difficulty-option"><input type="radio" name="difficulty" value="hard"><span><b>03 / Сложная</b><small>6–8 арок · непредсказуемый темп</small></span><i>↗</i></label>
+            </div>
+            <button id="startGameBtn" class="btn btn-primary btn-wide">Начать заезд <span>→</span></button>
+          </div>
+        </div>
+        <aside class="menu-side">
+          <div class="side-card record-card"><span class="card-kicker">ЛИЧНЫЙ РЕКОРД</span><div class="record-value" id="personalBest">—</div><span class="muted">суммарная погрешность</span></div>
+          <div class="side-card"><div class="side-card-title"><span class="card-kicker">КАК ИГРАТЬ</span><span>?</span></div><p>Перетаскивай машину мышью в пределах своей полосы, а скорость набирай частыми нажатиями пробела. Следи за соперником и проходи арки как можно ближе по времени.</p><button id="rulesBtn" class="inline-link">Правила и обучение →</button></div>
+          <div class="side-card"><div class="side-card-title"><span class="card-kicker">ЛИДЕРЫ</span><span>TOP 5</span></div><div id="menuTopList" class="mini-leaderboard"></div><button id="ratingBtn" class="inline-link">Полный рейтинг →</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="rulesScreen" class="screen info-screen hidden">
+      <button class="text-button back-menu">← В меню</button><span class="eyebrow">КРАТКОЕ ОБУЧЕНИЕ</span><h1>Точность решает всё.</h1>
+      <div class="rules-grid">
+        <article class="rule-card"><span>01</span><h3>Управляй положением</h3><p>Зажми оранжевую машину мышью и перемещай её влево или вправо внутри своей полосы. Автомобиль остаётся на дороге и плавно следует её изгибам.</p></article>
+        <article class="rule-card"><span>02</span><h3>Работай газом и коробкой</h3><p>Нажимай пробел несколько раз подряд для разгона. Скорость ограничена выбранной передачей. Переключайся по показаниям тахометра: в левой зоне можно только понизить передачу, в средней — повысить или понизить, в правой — только повысить.</p></article>
+        <article class="rule-card"><span>03</span><h3>Следи за тахометром</h3><p>Тахометр показывает обороты двигателя. Если стрелка слева, передача слишком высокая для текущих оборотов — понизь её, чтобы двигатель разгонялся эффективнее. В средней зоне доступны оба переключения. Справа нужно повысить передачу, чтобы не перекручивать двигатель.</p></article>
+        <article class="rule-card"><span>04</span><h3>Лови момент</h3><p>Обе машины проходят одинаковые арки. После каждой арки игра сравнивает время прохождения. Важно не обогнать соперника, а попасть во время.</p></article>
+        <article class="rule-card"><span>05</span><h3>Собери результат</h3><p>Разницы времени складываются. Пропущенная арка добавляет штраф за опоздание до конца раунда. Финиш тоже учитывается как контрольная точка.</p></article>
+      </div>
+      <div class="rules-footer"><p><b>Условия финиша:</b> если первым финишируешь ты — заезд завершается сразу. Если соперник — у тебя остаётся 10 секунд. После 60 секунд без финиша гонка продолжается.</p><button class="btn btn-primary back-menu">Понятно</button></div>
+    </section>
+
+    <section id="ratingScreen" class="screen info-screen hidden">
+      <button class="text-button back-menu">← В меню</button><span class="eyebrow">ЛОКАЛЬНЫЙ РЕЙТИНГ</span><h1>Таблица лидеров</h1><p class="muted">Пять лучших результатов на этом устройстве. Учитывается личный рекорд каждого игрока.</p>
+      <div class="leaderboard-wrap"><table class="leaderboard"><thead><tr><th>МЕСТО</th><th>ИГРОК</th><th>СЛОЖНОСТЬ</th><th>ПОГРЕШНОСТЬ</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div>
+    </section>
+
+    <section id="playScreen" class="screen play-screen hidden">
+      <div class="hud-top">
+        <div class="hud-brand"><span class="live-dot"></span><span>ЗАЕЗД В ПРОЦЕССЕ</span></div>
+        <div class="hud-stats"><div class="hud-stat"><small>ВРЕМЯ</small><b id="timerValue">00:00</b></div><div class="hud-stat"><small>СКОРОСТЬ</small><b><span id="speedValue">0</span><small> км/ч</small></b></div><div class="hud-stat"><small>АРКИ</small><b id="gateValue">0 / 0</b></div><div class="hud-stat"><small>НАЖАТИЯ / СЕК</small><b id="spaceRateValue">0</b></div><div class="hud-stat"><small>СУММА Δ</small><b id="totalErrorValue">0.00 <small>с</small></b></div></div>
+        <button id="pauseBtn" class="pause-button" aria-label="Пауза">Ⅱ</button>
+      </div>
+      <div class="gear-console" aria-label="Управление коробкой передач и тахометр">
+        <div class="tachometer">
+          <svg class="tachometer-svg" viewBox="0 0 160 92" role="img" aria-label="Тахометр двигателя">
+            <path d="M 12 78 A 68 68 0 0 1 148 78" class="tach-track" />
+            <path d="M 12 78 A 68 68 0 0 1 80 10" class="tach-green" />
+            <path d="M 80 10 A 68 68 0 0 1 130 32" class="tach-yellow" />
+            <path d="M 130 32 A 68 68 0 0 1 148 78" class="tach-red" />
+            <g class="tach-ticks"><path d="M 17 70 l 8 2 M 28 40 l 7 4 M 51 18 l 4 8 M 80 12 v 9 M 109 18 l -4 8 M 132 40 l -7 4 M 143 70 l -8 2" /></g>
+            <g id="tachNeedle" class="tach-needle"><line x1="80" y1="78" x2="80" y2="22" /></g>
+            <circle cx="80" cy="78" r="5" class="tach-hub" />
+            <text x="80" y="57" class="tach-rpm" id="rpmValue">900</text>
+            <text x="80" y="68" class="tach-unit">ОБ/МИН</text>
+          </svg>
+        </div>
+        <div class="gear-readout"><small>ПЕРЕДАЧА</small><strong id="gearValue">1</strong><span id="gearLimitValue">до 40 км/ч</span></div>
+        <div class="gear-controls"><button id="gearUpBtn" class="shift-button" type="button" aria-label="Повысить передачу" title="Повысить передачу (↑)">▲<small>ВВЕРХ</small></button><button id="gearDownBtn" class="shift-button" type="button" aria-label="Понизить передачу" title="Понизить передачу (↓)">▼<small>ВНИЗ</small></button></div>
+        <div id="shiftMessage" class="shift-message" aria-live="polite">Низкие обороты: ↓ · рабочие: ↑ / ↓ · высокие: ↑</div>
+      </div>
+      <div class="track-frame"><canvas id="gameCanvas" aria-label="Игровая трасса. Перемещайте оранжевый автомобиль мышью внутри полосы, нажимайте пробел для ускорения и переключайте передачи стрелками вверх и вниз."></canvas>
+        <div class="track-hint" id="trackHint">МЫШЬ — ПОЛОЖЕНИЕ · ПРОБЕЛ — ГАЗ · ↑ / ↓ — ПЕРЕДАЧИ</div>
+        <div class="checkpoint-toast" id="checkpointToast"></div>
+        <div id="countdownOverlay" class="game-overlay hidden"><div class="overlay-panel countdown-panel"><span class="eyebrow">ПРИГОТОВЬСЯ</span><h2 id="countdownNumber">3</h2><p>Заезд скоро начнётся</p></div></div>
+        <div id="pauseOverlay" class="game-overlay hidden"><div class="overlay-panel"><span class="eyebrow">ПЕРЕДЫШКА</span><h2>Пауза</h2><p>Трасса ждёт. Продолжим?</p><button id="resumeBtn" class="btn btn-primary">Продолжить</button><button id="quitBtn" class="btn btn-secondary">Выйти без результата</button></div></div>
+      </div>
+      <div class="hud-bottom"><span><i class="legend-dot player-dot"></i> ТВОЯ МАШИНА</span><span><i class="legend-dot rival-dot"></i> АВТОПИЛОТ</span><span id="lastDelta">Последняя арка: —</span><span class="drag-tip">МЫШЬ — ПОЛОЖЕНИЕ · ПРОБЕЛ — ГАЗ · ↑ / ↓ — ПЕРЕДАЧИ</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <div class="result-topline"><span class="eyebrow">ЗАЕЗД ЗАВЕРШЁН</span><span id="resultDifficulty" class="difficulty-tag">ЛЁГКАЯ</span></div>
+      <h1 id="resultTitle">Хороший заезд.</h1><p class="muted" id="resultSubtitle">Результат сохранён в твоём профиле.</p>
+      <div class="result-score"><span class="card-kicker">СУММАРНАЯ ПОГРЕШНОСТЬ</span><strong id="resultScore">0.00 <small>с</small></strong><span id="recordNotice" class="record-notice"></span></div>
+      <div class="result-details"><div><small>ПРОЙДЕНО АРОК</small><b id="resultPassed">0 / 0</b></div><div><small>ПРОПУЩЕНО</small><b id="resultMissed">0</b></div><div><small>ВРЕМЯ ЗАЕЗДА</small><b id="resultTime">00:00</b></div><div><small>ФИНИШ</small><b id="resultFinish">—</b></div></div>
+      <div id="checkpointBreakdown" class="breakdown"></div>
+      <div class="result-actions"><button id="againBtn" class="btn btn-primary">Новый заезд →</button><button id="resultMenuBtn" class="btn btn-secondary">В меню</button></div>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ / TIME ATTACK</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+  <script src="js/game.js"></script>
+</body>
+</html>
