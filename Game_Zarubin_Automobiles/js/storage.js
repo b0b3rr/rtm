@@ -29,7 +29,7 @@ const Store = (() => {
   function load() {
     let raw = null;
     try { raw = localStorage.getItem(KEY); } catch (_) { return emptyStore(); }
-    if (raw === null) return migrateOld();
+    if (raw === null) return emptyStore();
     try {
       const parsed = JSON.parse(raw);
       const result = emptyStore();
