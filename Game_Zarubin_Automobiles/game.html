@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — заезд</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="menu.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <span class="top-nav"><span id="modeTag">УРОВЕНЬ</span> · <span id="playerTag">—</span></span>
+  </header>
+
+  <main class="game-shell">
+    <!-- Страница 2: сама игра. Блоки с data-modes показываются только в указанных режимах. -->
+    <section class="play-screen">
+      <div class="hud-top">
+        <div class="hud-stats">
+          <div class="hud-stat" id="timerBox"><small>ВРЕМЯ</small><b id="timerValue">00:00</b></div>
+          <div class="hud-stat"><small>СКОРОСТЬ</small><b><span id="speedValue">0</span><small> км/ч</small></b></div>
+          <div class="hud-stat" data-modes="classic"><small>АРКИ</small><b id="gateValue">0 / 0</b></div>
+          <div class="hud-stat" data-modes="classic"><small>НАЖАТИЯ / СЕК</small><b id="spaceRateValue">0</b></div>
+          <div class="hud-stat" data-modes="classic"><small>СУММА Δ</small><b id="totalErrorValue">0.00 с</b></div>
+          <div class="hud-stat" data-modes="race"><small>СОПЕРНИК</small><b id="gapValue">рядом</b></div>
+          <div class="hud-stat" data-modes="obstacles"><small>ОЧКИ</small><b id="scoreValue">0</b></div>
+        </div>
+        <button id="pauseBtn" class="pause-button" aria-label="Пауза" title="Пауза (Esc)">Ⅱ</button>
+      </div>
+
+      <div class="gear-console" data-modes="classic" aria-label="Коробка передач и тахометр">
+        <div class="tachometer">
+          <svg class="tachometer-svg" viewBox="0 0 160 92" role="img" aria-label="Тахометр двигателя">
+            <path d="M 12 78 A 68 68 0 0 1 148 78" class="tach-track"/>
+            <path d="M 12 78 A 68 68 0 0 1 80 10" class="tach-green"/>
+            <path d="M 80 10 A 68 68 0 0 1 130 32" class="tach-yellow"/>
+            <path d="M 130 32 A 68 68 0 0 1 148 78" class="tach-red"/>
+            <g class="tach-ticks"><path d="M 17 70 l 8 2 M 28 40 l 7 4 M 51 18 l 4 8 M 80 12 v 9 M 109 18 l -4 8 M 132 40 l -7 4 M 143 70 l -8 2"/></g>
+            <g id="tachNeedle" class="tach-needle"><line x1="80" y1="78" x2="80" y2="22"/></g>
+            <circle cx="80" cy="78" r="5" class="tach-hub"/>
+            <text x="80" y="57" class="tach-rpm" id="rpmValue">900</text>
+            <text x="80" y="68" class="tach-unit">ОБ/МИН</text>
+          </svg>
+        </div>
+        <div class="gear-readout"><small>ПЕРЕДАЧА</small><strong id="gearValue">1</strong><span id="gearLimitValue">до 40 км/ч</span></div>
+        <div class="gear-controls">
+          <button id="gearUpBtn" class="shift-button" type="button" title="Повысить передачу (↑)">▲<small>ВВЕРХ</small></button>
+          <button id="gearDownBtn" class="shift-button" type="button" title="Понизить передачу (↓)">▼<small>ВНИЗ</small></button>
+        </div>
+        <div id="shiftMessage" class="shift-message" aria-live="polite"></div>
+      </div>
+
+      <div class="track-frame">
+        <canvas id="gameCanvas" aria-label="Игровая трасса"></canvas>
+        <div class="track-hint" id="trackHint"></div>
+        <div class="checkpoint-toast" id="checkpointToast"></div>
+        <div id="countdownOverlay" class="game-overlay hidden"><div class="overlay-panel countdown-panel"><span class="eyebrow">ПРИГОТОВЬСЯ</span><h2 id="countdownNumber">3</h2><p>Заезд скоро начнётся</p></div></div>
+        <div id="pauseOverlay" class="game-overlay hidden"><div class="overlay-panel"><span class="eyebrow">ПЕРЕДЫШКА</span><h2>Пауза</h2><p>Время остановлено. Продолжим?</p><button id="resumeBtn" class="btn btn-primary">Продолжить</button><button id="quitBtn" class="btn btn-secondary">Выйти без результата</button></div></div>
+      </div>
+
+      <div class="hud-bottom">
+        <span><i class="legend-dot player-dot"></i> ТВОЯ МАШИНА</span>
+        <span id="legendRival"><i class="legend-dot rival-dot"></i> АВТОПИЛОТ</span>
+        <span data-modes="classic" id="lastDelta">Последняя арка: —</span>
+        <span class="drag-tip" id="controlTip"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/classic.js"></script>
+  <script src="js/race.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

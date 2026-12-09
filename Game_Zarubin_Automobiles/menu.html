@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — меню</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="menu.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <nav class="top-nav"><a href="rules.html">Правила</a><a href="rating.html">Рейтинг</a></nav>
+  </header>
+
+  <main class="game-shell">
+    <section class="menu-screen">
+      <div class="menu-heading">
+        <div>
+          <span class="eyebrow">ПИЛОТ: <b id="headerPlayer">—</b></span>
+          <h1>Выбери режим</h1>
+          <p class="muted">Режимы можно проходить в любом порядке. Двойной клик по карточке сразу начинает заезд.</p>
+        </div>
+        <button id="logoutBtn" class="text-button">Сменить игрока ↗</button>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-main-card">
+          <div class="menu-card-content">
+            <span class="card-kicker">УРОВНИ</span>
+            <div id="modeList" class="mode-list"></div>
+            <div class="mode-desc" id="modeDesc"></div>
+            <button id="startGameBtn" class="btn btn-primary btn-wide">Начать заезд <span>→</span></button>
+          </div>
+        </div>
+        <aside class="menu-side">
+          <div class="side-card record-card"><span class="card-kicker">ЛИЧНЫЙ РЕКОРД</span><div class="record-value" id="personalBest">—</div><span class="muted" id="recordName"></span></div>
+          <div class="side-card"><div class="side-card-title"><span class="card-kicker">ЛИДЕРЫ РЕЖИМА</span><span>TOP 5</span></div><div id="menuTopList" class="mini-leaderboard"></div><a class="inline-link" href="rating.html">Полный рейтинг →</a></div>
+          <div class="side-card"><span class="card-kicker">КАК ИГРАТЬ</span><p>Управление и правила подсчёта очков для каждого режима — на отдельной странице.</p><a class="inline-link" href="rules.html">Правила →</a></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/page.js"></script>
+  <script>
+    (() => {
+      const $ = Util.$;
+      const user = Page.requireUser();
+      if (!user) return;
+      let selected = sessionStorage.getItem('automobiles_mode');
+      if (!MODE_ORDER.includes(selected)) selected = 'classic';
+
+      // Карточки режимов создаются динамически.
+      $('modeList').innerHTML = MODE_ORDER.map(id => {
+        const m = MODES_INFO[id];
+        return '<label class="mode-card" data-mode="' + id + '"><input type="radio" name="mode" value="' + id + '">' +
+          '<span class="mode-num">0' + m.level + '</span><span class="mode-text"><b>' + m.name + '</b><small>' + m.short + '</small></span><i>↗</i></label>';
+      }).join('');
+
+      function select(id) {
+        selected = id;
+        sessionStorage.setItem('automobiles_mode', id);
+        const m = MODES_INFO[id];
+        document.querySelectorAll('.mode-card').forEach(c => {
+          const on = c.dataset.mode === id;
+          c.classList.toggle('active', on);
+          c.querySelector('input').checked = on;
+        });
+        $('modeDesc').innerHTML = '<b>Цель:</b> ' + m.goal;
+        const best = user.records[id];
+        $('personalBest').textContent = best === null ? '—' : m.format(best);
+        $('recordName').textContent = m.recordName;
+        Page.miniLeaders($('menuTopList'), id, user.name);
+      }
+
+      function start() { location.href = 'game.html?mode=' + selected; }
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.addEventListener('click', () => select(c.dataset.mode));
+        c.addEventListener('dblclick', () => { select(c.dataset.mode); start(); });   // двойной клик — сразу в заезд
+      });
+      $('startGameBtn').addEventListener('click', start);
+      select(selected);
+    })();
+  </script>
+</body>
+</html>

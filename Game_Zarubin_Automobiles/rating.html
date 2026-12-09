@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — рейтинг</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="menu.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <nav class="top-nav"><a href="menu.html">Меню</a><a href="rules.html">Правила</a></nav>
+  </header>
+
+  <main class="game-shell">
+    <section class="info-screen">
+      <a class="text-button" href="menu.html">← В меню</a>
+      <span class="eyebrow">РЕЙТИНГ · ИГРОК: <b id="headerPlayer">—</b></span>
+      <h1>Таблицы лидеров</h1>
+      <p class="muted">Для каждого режима своя таблица: пять лучших игроков этого браузера, учитывается лучший результат каждого игрока.</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="leaderboard-wrap" id="board"></div>
+      <button id="logoutBtn" class="text-button">Сменить игрока ↗</button>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/page.js"></script>
+  <script>
+    (() => {
+      const user = Page.requireUser();
+      if (!user) return;
+      let mode = sessionStorage.getItem('automobiles_mode');
+      if (!MODE_ORDER.includes(mode)) mode = 'classic';
+
+      function show(id) {
+        mode = id;
+        sessionStorage.setItem('automobiles_mode', id);
+        Util.$('tabs').innerHTML = MODE_ORDER.map(k =>
+          '<button class="tab' + (k === id ? ' active' : '') + '" data-mode="' + k + '">0' + MODES_INFO[k].level + ' · ' + MODES_INFO[k].name + '</button>').join('');
+        Util.$('tabs').querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => show(b.dataset.mode)));
+        Util.$('board').innerHTML = Page.leadersTable(id, user.name);
+      }
+      show(mode);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — результат</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="menu.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <nav class="top-nav"><a href="menu.html">Меню</a><a href="rating.html">Рейтинг</a></nav>
+  </header>
+
+  <main class="game-shell">
+    <!-- Страница 3: итог заезда. Данные берутся из localStorage (их записал game.js). -->
+    <section class="result-screen">
+      <div class="result-topline"><span class="eyebrow">ЗАЕЗД ЗАВЕРШЁН · <b id="headerPlayer">—</b></span><span id="modeTag" class="difficulty-tag">—</span></div>
+      <h1 id="resultTitle">Заезд завершён.</h1>
+      <p class="muted" id="resultSubtitle"></p>
+      <div class="result-score"><span class="card-kicker" id="resultCaption">РЕЗУЛЬТАТ</span><strong id="resultScore">—</strong><span id="recordNotice" class="record-notice"></span></div>
+      <div class="result-details" id="resultDetails"></div>
+      <div id="checkpointBreakdown" class="breakdown"></div>
+      <div id="finalBox" class="final-box hidden"></div>
+      <div class="result-actions">
+        <a id="againBtn" class="btn btn-primary" href="game.html">Новый заезд →</a>
+        <a class="btn btn-secondary" href="menu.html">В меню</a>
+        <a class="btn btn-secondary" href="rating.html">Рейтинг</a>
+      </div>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/page.js"></script>
+  <script>
+    (() => {
+      const $ = Util.$;
+      const user = Page.requireUser();
+      if (!user) return;
+      const r = Store.lastResult();
+      if (!r || !MODES_INFO[r.mode]) { location.replace('menu.html'); return; }   // результата нет — открыли страницу напрямую
+      const m = MODES_INFO[r.mode];
+      const pick = v => typeof v === 'function' ? v(r) : v;
+
+      $('modeTag').textContent = 'УРОВЕНЬ ' + m.level + ' · ' + m.name.toUpperCase();
+      $('resultTitle').textContent = m.title(r);
+      $('resultSubtitle').textContent = m.subtitle(r);
+      $('resultCaption').textContent = pick(m.caption);
+      $('resultScore').textContent = m.headline(r);
+      $('againBtn').href = 'game.html?mode=' + r.mode;
+
+      const note = $('recordNotice');
+      if (r.value === null) note.textContent = 'Результат не засчитан.';
+      else if (r.improved) { note.textContent = '✦ Новый личный рекорд!'; note.classList.add('new'); }
+      else if (r.best !== null) note.textContent = 'Личный рекорд: ' + m.format(r.best);
+      else note.textContent = 'Рекорд не установлен: нужен положительный результат.';
+
+      // Время заезда и статистика режима (карточки создаются динамически).
+      const rows = [['Время заезда', Util.formatTime(r.time)], ...m.statsRows(r)];
+      $('resultDetails').innerHTML = rows.map(x => '<div><small>' + x[0].toUpperCase() + '</small><b>' + x[1] + '</b></div>').join('');
+
+      // Классика: детализация по аркам.
+      if (r.mode === 'classic' && r.stats.rows) {
+        $('checkpointBreakdown').innerHTML = r.stats.rows.map(x =>
+          '<span class="breakdown-item">' + x.label + ': <b>' + x.delta.toFixed(2) + ' с</b>' + (x.status ? ' <i>(' + x.status + ')</i>' : '') + '</span>').join('');
+      }
+
+      // Игра пройдена, когда во всех трёх режимах есть рекорд.
+      if (Store.allModesDone(user)) {
+        const box = $('finalBox');
+        box.classList.remove('hidden');
+        box.innerHTML = '<b>Все три уровня пройдены!</b> Можно улучшать рекорды или начать с нового имени. ' +
+          '<button class="btn btn-secondary" id="newPlayerBtn">Начать с нового игрока</button>';
+        $('newPlayerBtn').addEventListener('click', () => { Store.logout(); location.href = 'index.html'; });
+      }
+    })();
+  </script>
+</body>
+</html>

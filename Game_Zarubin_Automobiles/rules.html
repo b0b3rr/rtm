@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — правила</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="menu.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+    <nav class="top-nav"><a href="menu.html">Меню</a><a href="rating.html">Рейтинг</a></nav>
+  </header>
+
+  <main class="game-shell">
+    <section class="info-screen">
+      <a class="text-button" href="menu.html">← В меню</a>
+      <span class="eyebrow">ПРАВИЛА · ИГРОК: <b id="headerPlayer">—</b></span>
+      <h1>Три режима — три задачи</h1>
+      <p class="muted">Управление в разных режимах не смешивается: смотри только тот блок, который относится к выбранному режиму. У каждого заезда есть ограничение по времени.</p>
+      <div id="rulesList" class="rules-list"></div>
+      <button id="logoutBtn" class="text-button">Сменить игрока ↗</button>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/page.js"></script>
+  <script>
+    (() => {
+      if (!Page.requireUser()) return;
+      // Блоки правил создаются из описания режимов.
+      Util.$('rulesList').innerHTML = MODE_ORDER.map(id => {
+        const m = MODES_INFO[id];
+        const rows = m.controls.map(c => '<tr><td><kbd>' + c[0] + '</kbd></td><td>' + c[1] + '</td></tr>').join('');
+        return '<article class="rule-block"><div class="rule-head"><span>УРОВЕНЬ 0' + m.level + '</span><h2>' + m.name + '</h2></div>' +
+          '<p><b>Цель.</b> ' + m.goal + '</p>' +
+          '<table class="controls-table"><tbody>' + rows + '</tbody></table>' +
+          '<p><b>Очки и результат.</b> ' + m.scoring + '</p>' +
+          '<p><b>Завершение.</b> ' + m.finish + '</p>' +
+          '<p class="small"><b>Время на заезд:</b> ' + Util.formatTime(m.timeLimit) + '. <b>Рекорд:</b> ' + m.recordName.toLowerCase() + '.</p></article>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — вход</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="game-topbar">
+    <a class="game-brand" href="index.html"><span class="brand-mark">A</span><span>АВТОМОБИЛИ</span></a>
+  </header>
+
+  <main class="game-shell">
+    <!-- Страница 1: заставка и мини-авторизация -->
+    <section class="auth-screen">
+      <div class="intro-copy">
+        <span class="eyebrow">АРКАДНАЯ ГОНКА · 3 УРОВНЯ</span>
+        <h1>Точность.<br><em>Скорость.</em> Реакция.</h1>
+        <p>Три разных режима: коробка передач и контрольные арки, гонка с автопилотом и езда по дороге с препятствиями. Для каждого режима ведётся свой рейтинг.</p>
+        <div class="feature-line"><span>01</span> Классика <span>02</span> Гонка <span>03</span> Препятствия</div>
+        <div class="road-demo" aria-hidden="true"><i></i><b class="demo-car"></b></div>
+      </div>
+      <div class="auth-card">
+        <div class="card-kicker">ЛИЧНЫЙ ПРОФИЛЬ</div>
+        <h2>Добро пожаловать</h2>
+        <p class="muted">Введи имя, чтобы продолжить или создать профиль.</p>
+        <label for="usernameInput">Имя игрока</label>
+        <input id="usernameInput" type="text" maxlength="18" autocomplete="off" placeholder="Например, Racer">
+        <div class="auth-actions"><button id="loginBtn" class="btn btn-primary">Войти</button><button id="registerBtn" class="btn btn-secondary">Регистрация</button></div>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
+        <div class="privacy-note">Профили и рекорды хранятся локально в этом браузере (localStorage).</div>
+      </div>
+    </section>
+  </main>
+  <footer class="game-footer"><span>АВТОМОБИЛИ</span><span>ЛОКАЛЬНАЯ ИГРА · РЕКОРДЫ ЭТОГО БРАУЗЕРА</span></footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/modes-info.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    (() => {
+      const $ = Util.$;
+      const input = $('usernameInput');
+      const msg = $('authMessage');
+      function show(text, good) { msg.textContent = text; msg.style.color = good ? '#9bd3a5' : '#ffb36b'; }
+      function go(result) { if (result.ok) location.href = 'menu.html'; else show(result.error); }
+
+      $('loginBtn').addEventListener('click', () => go(Store.login(input.value)));
+      $('registerBtn').addEventListener('click', () => go(Store.register(input.value)));
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+
+      // Если игрок уже входил раньше, подсказываем его имя.
+      const user = Store.currentUser();
+      if (user) { input.value = user.name; show('Ты уже входил как «' + user.name + '». Нажми «Войти», чтобы продолжить.', true); }
+      input.focus();
+    })();
+  </script>
+</body>
+</html>
