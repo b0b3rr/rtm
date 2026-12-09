@@ -9,7 +9,6 @@
 // }
 const Store = (() => {
   const KEY = 'automobiles_game_v2';
-  const OLD_KEY = 'automobiles_game_v1'; // прежняя версия: { users: { key: { name, best, bestDifficulty, rounds } } }
   const VERSION = 2;
 
   function emptyStore() { return { version: VERSION, currentUser: null, users: {}, lastResult: null }; }
@@ -26,26 +25,6 @@ const Store = (() => {
     };
   }
 
-  // Перенос профилей из первой версии игры. Старый рекорд относился к уровню сложности;
-  // «Классикой» стал только самый сложный уровень, поэтому переносим только его.
-  function migrateOld() {
-    const result = emptyStore();
-    try {
-      const old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
-      if (!old || typeof old.users !== 'object') return result;
-      Object.keys(old.users).forEach(k => {
-        const o = old.users[k];
-        if (!o || typeof o.name !== 'string') return;
-        const user = normalizeUser({
-          name: o.name,
-          rounds: o.rounds,
-          records: { classic: o.bestDifficulty === 'hard' ? o.best : null }
-        });
-        if (user) result.users[Util.nameKey(o.name)] = user;
-      });
-    } catch (_) { /* старых данных нет или они повреждены */ }
-    return result;
-  }
 
   function load() {
     let raw = null;
