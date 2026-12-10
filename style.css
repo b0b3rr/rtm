@@ -175,10 +175,10 @@ body {
 .site-nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: 1.2em;
+  gap: 0.6em;
   max-width: 100%;
   overflow-x: auto;
-  padding: 0.2em;
+  padding: 0;
 }
 
 .site-nav a {
@@ -187,7 +187,8 @@ body {
   text-decoration: none;
   font-size: 0.9em;
   font-weight: 600;
-  padding: 0.5em 0.8em;
+  padding: 0.35em 0.7em;
+  line-height: 1.2;
   border-radius: var(--radius);
   white-space: nowrap;
 }
@@ -196,6 +197,7 @@ body {
   color: var(--text);
   background: var(--surface-2);
 }
+
 
 .content {
   max-width: 90em;
@@ -473,9 +475,41 @@ section::after {
   transform: translateY(-4px);
 }
 
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0.4em;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 0.2em;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 0.1em;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.burger.open span:nth-child(1) {
+  transform: translateY(0.5em) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-0.5em) rotate(-45deg);
+}
+
 
 @media (max-width: 48em) {
-      .topbar {
+  .topbar {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.3em;
@@ -484,24 +518,56 @@ section::after {
     width: 100%;
     min-width: 0;
   }
-    .topbar-item {
-    max-width: 100%;         
+
+  .topbar-item {
+    max-width: 100%;
   }
 
+
   .site-header {
-    flex-direction: column;
+    padding: 0.3em 0.8em;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    padding: 0 1em;
+  }
+
+  .burger {
+    display: flex;
+    margin-left: auto;
+    width: 2.2em;
+    height: 2.2em;
+    padding: 0.35em;
+    z-index: 1002;
   }
 
   .site-nav {
-    gap: 0.6em;
-    padding: 0.2em 0.2em;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #0a0a0a;
+    border-bottom: 0.15em solid var(--accent);
+    padding: 0.2em 0.8em 0.4em;
+    gap: 0;
+    overflow-x: visible;
+    z-index: 1001;
   }
+
+  .site-nav.open { display: flex; }
+
   .site-nav a {
-    font-size: 0.7em;
-    padding: 0.2em 0.2em;
+    font-size: 0.85em;
+    padding: 0.5em 0.3em;
+    line-height: 1.2;
+    border-bottom: 0.05em solid var(--border);
   }
+
+  .site-nav a:last-child { border-bottom: none; }
 
   .content {
     padding: 0 1em;

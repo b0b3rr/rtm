@@ -33,3 +33,21 @@ scrollTopButton.addEventListener("click", function () {
     behavior: "smooth"
   });
 });
+
+const burger = document.getElementById('burger');
+const siteNav = document.getElementById('siteNav');
+
+burger.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('open');
+  burger.classList.toggle('open', isOpen);
+  burger.setAttribute('aria-expanded', isOpen);
+});
+
+
+siteNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    siteNav.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  });
+});
